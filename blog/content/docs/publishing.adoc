@@ -91,7 +91,8 @@ stages:
 
 build_roq:
   # Look for appropriate maven docker images in https://hub.docker.com/_/maven/tags
-  image: "maven:3.9.9-eclipse-temurin-23-alpine"
+  # Avoid the -alpine images: the Web Bundler runs a deno binary built for glibc, which Alpine (musl) cannot run
+  image: "maven:3.9.9-eclipse-temurin-23"
   stage: build
   # Generate the static site on merge request events and on the main branch
   script:
