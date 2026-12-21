@@ -114,6 +114,8 @@ deploy_roq:
   needs:
     - build_roq
   script:
+    # Remove the site's source public/ directory first, or cp copies the site into public/roq
+    - rm -rf public
     - cp -R target/roq public
     - echo "Quarkus Roq static site deployed to Gitlab Pages at $CI_PAGES_URL"
   rules:
